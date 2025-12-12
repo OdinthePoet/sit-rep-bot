@@ -1,0 +1,474 @@
+global:
+  timezone: "UTC"
+  daily_post_limit_per_channel: 3
+  default_schedule:
+    - "Mon 14:00 UTC"
+    - "Wed 14:00 UTC"
+    - "Fri 14:00 UTC"
+
+# --------------------------------------------------------------------
+# Topic entries: one per channel. Toggle enabled, tune schedule/sections.
+# --------------------------------------------------------------------
+topics:
+
+  # ===== Geo-Politics category =====
+  constitutional_law:
+    enabled: true
+    channel_id: 1446670328133845156
+    schedule: ["Tue 15:00 UTC", "Fri 15:00 UTC"]
+    data_sources:
+      - {name: "PolicyTrack", type: "legal_policy_rss"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  international_relations:
+    enabled: true
+    channel_id: 1446670358664183848
+    schedule: ["Mon 14:00 UTC", "Wed 14:00 UTC", "Fri 14:00 UTC"]
+    data_sources:
+      - {name: "Reuters", type: "news_rss"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications, discussion_questions]
+
+  election_tracking:
+    enabled: true
+    channel_id: 1446670444429049866
+    schedule: ["Daily 16:00 UTC"]
+    data_sources:
+      - {name: "ElexTrack", type: "elections_api"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [election_watch, implications, discussion_questions]
+
+  middle_east:
+    enabled: true
+    channel_id: 1446670858268446822
+    schedule: ["Mon 13:00 UTC", "Wed 13:00 UTC", "Fri 13:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "GDELT", type: "news_index"}
+      - {name: "SanctionsDB", type: "sanctions_api"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications, discussion_questions]
+
+  europe_geopol:
+    enabled: true
+    channel_id: 1446670946764324905
+    schedule: ["Mon 11:00 UTC", "Thu 11:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "EUOfficial", type: "policy_rss"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications]
+
+  latin_america_geopol:
+    enabled: true
+    channel_id: 1446671069493596191
+    schedule: ["Tue 14:00 UTC", "Fri 14:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications, discussion_questions]
+
+  africa_geopol:
+    enabled: true
+    channel_id: 1446671093489340636
+    schedule: ["Tue 12:00 UTC", "Fri 12:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications]
+
+  asia_pacific_geopol:
+    enabled: true
+    channel_id: 1446671122753126501
+    schedule: ["Mon 08:00 UTC", "Thu 08:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications]
+
+  russia_and_eastern_bloc:
+    enabled: true
+    channel_id: 1446671165765713970
+    schedule: ["Mon 14:00 UTC", "Wed 14:00 UTC", "Fri 14:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "SanctionsDB", type: "sanctions_api"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [conflict_snapshot, risk_indices, key_developments, implications, discussion_questions]
+
+  united_states_geopol:
+    enabled: true
+    channel_id: 1446671186003103897
+    schedule: ["Tue 16:00 UTC", "Fri 16:00 UTC"]
+    data_sources:
+      - {name: "PolicyTrack", type: "policy_rss"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  propaganda_watch:
+    enabled: true
+    channel_id: 1446671339078287430
+    schedule: ["Daily 10:00 UTC"]
+    data_sources:
+      - {name: "SourcePolicy", type: "source_policy"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [key_developments, source_bias_flags, implications, discussion_questions]
+
+  election_watch_global:
+    enabled: true
+    channel_id: 1446672388312924292
+    schedule: ["Daily 17:00 UTC"]
+    data_sources:
+      - {name: "ElexTrack", type: "elections_api"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [election_watch, implications, discussion_questions]
+
+  world_leaders_diplomacy:
+    enabled: true
+    channel_id: 1446672505363238934
+    schedule: ["Mon 15:00 UTC", "Thu 15:00 UTC"]
+    data_sources:
+      - {name: "Reuters", type: "news_rss"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  energy_resource_struggle:
+    enabled: true
+    channel_id: 1446672658426232893
+    schedule: ["Tue 13:00 UTC", "Fri 13:00 UTC"]
+    data_sources:
+      - {name: "EnergyAPI", type: "energy_api"}
+      - {name: "ShippingWatch", type: "maritime_rss"}
+    post_template:
+      sections: [energy_flows, key_developments, implications, discussion_questions]
+
+  think_tank_peer_reviews:
+    enabled: true
+    channel_id: 1446672747018191073
+    schedule: []   # manual-only (no scheduled posts)
+    data_sources: []
+    post_template:
+      sections: [key_developments, discussion_questions]
+
+  world_finance_and_markets:
+    enabled: true
+    channel_id: 1447270916697624668
+    schedule: ["Daily 12:00 UTC"]
+    data_sources:
+      - {name: "MarketsAPI", type: "markets_api"}
+      - {name: "EnergyAPI", type: "energy_api"}
+    post_template:
+      sections: [markets_dashboard, risk_indices, implications, discussion_questions]
+
+  # ===== Politics Topics category =====
+  world_politics:
+    enabled: true
+    channel_id: 1446665709739446324
+    schedule: ["Mon 18:00 UTC", "Fri 18:00 UTC"]
+    data_sources:
+      - {name: "Reuters", type: "news_rss"}
+      - {name: "PolicyTrack", type: "policy_rss"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  us_politics:
+    enabled: true
+    channel_id: 1446665788982558828
+    schedule: ["Tue 18:00 UTC", "Thu 18:00 UTC"]
+    data_sources:
+      - {name: "PolicyTrack", type: "policy_rss"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  european_politics:
+    enabled: true
+    channel_id: 1446665852996030575
+    schedule: ["Wed 17:00 UTC"]
+    data_sources:
+      - {name: "EUOfficial", type: "policy_rss"}
+      - {name: "Reuters", type: "news_rss"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  american_politics:
+    enabled: true
+    channel_id: 1446665992024621056
+    schedule: ["Wed 19:00 UTC"]
+    data_sources:
+      - {name: "PolicyTrack", type: "policy_rss"}
+    post_template:
+      sections: [key_developments, implications]
+
+  asian_politics:
+    enabled: true
+    channel_id: 1446665900425220207
+    schedule: ["Thu 09:00 UTC"]
+    data_sources:
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [key_developments, implications]
+
+  policy_talk:
+    enabled: false   # discussion channel; keep the bot silent unless you flip this
+    channel_id: 1446666420191760394
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: [discussion_questions]
+
+  # ===== The War Room category =====
+  us_defense_talk:
+    enabled: true
+    channel_id: 1446671951262126262
+    schedule: ["Mon 16:00 UTC", "Thu 16:00 UTC"]
+    data_sources:
+      - {name: "DoDFeed", type: "policy_rss"}
+      - {name: "ACLED", type: "conflict_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications]
+
+  maps_and_data:
+    enabled: false  # keep manual to avoid spam; flip to true if you want scheduled map dumps
+    channel_id: 1446672005163122880
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: [conflict_snapshot]
+
+  intelligence_reports:
+    enabled: true
+    channel_id: 1446672088336437391
+    schedule: ["Daily 10:30 UTC"]
+    data_sources:
+      - {name: "GDELT", type: "news_index"}
+      - {name: "SanctionsDB", type: "sanctions_api"}
+    post_template:
+      sections: [key_developments, implications, discussion_questions]
+
+  us_enemies_watch:
+    enabled: true
+    channel_id: 1446672227943841934
+    schedule: ["Tue 10:00 UTC", "Fri 10:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "GDELT", type: "news_index"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications]
+
+  war_middle_east:
+    enabled: true
+    channel_id: 1446671537611739216
+    schedule: ["Mon 09:00 UTC", "Thu 09:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "ShippingWatch", type: "maritime_rss"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications]
+
+  war_europe:
+    enabled: true
+    channel_id: 1446671563335143514
+    schedule: ["Mon 10:00 UTC", "Thu 10:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications]
+
+  war_north_america:
+    enabled: true
+    channel_id: 1446671612979056680
+    schedule: ["Fri 20:00 UTC"]
+    data_sources:
+      - {name: "PolicyTrack", type: "policy_rss"}
+    post_template:
+      sections: [key_developments, implications]
+
+  war_latin_america:
+    enabled: true
+    channel_id: 1446671585795772476
+    schedule: ["Fri 14:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments]
+
+  war_africa:
+    enabled: true
+    channel_id: 1446671653630378016
+    schedule: ["Tue 12:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments]
+
+  war_asia_pacific:
+    enabled: true
+    channel_id: 1446671677684711596
+    schedule: ["Thu 08:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments]
+
+  war_russia_eastern_bloc:
+    enabled: true
+    channel_id: 1446671829597945998
+    schedule: ["Mon 14:00 UTC", "Fri 14:00 UTC"]
+    data_sources:
+      - {name: "ACLED", type: "conflict_api"}
+      - {name: "SanctionsDB", type: "sanctions_api"}
+    post_template:
+      sections: [conflict_snapshot, key_developments, implications]
+
+  # ===== Philosophy Topics category (disabled by default) =====
+  conservative_philosophy:
+    enabled: false
+    channel_id: 1446666804264173588
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  religion_and_faith:
+    enabled: false
+    channel_id: 1446666872249516115
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  culture_war:
+    enabled: false
+    channel_id: 1446666921712816250
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  history_and_civilization:
+    enabled: false
+    channel_id: 1446666970308284618
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  greek_philosophy:
+    enabled: false
+    channel_id: 1446673185666895892
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  roman_philosophy:
+    enabled: false
+    channel_id: 1446673228255989830
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  medieval_philosophy:
+    enabled: false
+    channel_id: 1446673295662387200
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  enlightenment_thought:
+    enabled: false
+    channel_id: 1446673343393697822
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  nineteenth_century_philosophy:
+    enabled: false
+    channel_id: 1446673401161715928
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  stoicism:
+    enabled: false
+    channel_id: 1446673510788235365
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  natural_law_ethics:
+    enabled: false
+    channel_id: 1446673540408414300
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  moral_philosophy:
+    enabled: false
+    channel_id: 1446673574789251182
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  analytic_philosophy:
+    enabled: false
+    channel_id: 1446673648927772733
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  # ===== Religion category (disabled by default) =====
+  christian_philosophy:
+    enabled: false
+    channel_id: 1446673991157682338
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  christian_apologetics:
+    enabled: false
+    channel_id: 1446674042655346821
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  bible_study:
+    enabled: false
+    channel_id: 1446674079959744674
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+  bible_help:
+    enabled: false
+    channel_id: 1446674093507215581
+    schedule: []
+    data_sources: []
+    post_template:
+      sections: []
+
+
